@@ -27,7 +27,7 @@ for (const f of ["index.html", "assets/style.css", "assets/app.js", "data/tools.
 }
 
 // 2. JS syntax checks
-for (const f of ["assets/app.js", "data/tools.js", "scripts/build-static.mjs", "scripts/validate.mjs"]) {
+for (const f of ["assets/app.js", "assets/i18n.js", "data/tools.js", "data/tools.fa.js", "scripts/build-static.mjs", "scripts/validate.mjs"]) {
   try {
     execFileSync(process.execPath, ["--check", join(ROOT, f)], { stdio: "pipe" });
   } catch (err) {
@@ -59,6 +59,13 @@ for (const t of tools) {
   for (const s of t.sources || []) {
     if (!sources[s]) fail(`${t.id} references unknown source key: ${s}`);
   }
+}
+
+const dataFaSrc = readFileSync(join(ROOT, "data/tools.fa.js"), "utf8");
+runInContext(dataFaSrc, sandbox);
+const toolsFa = sandbox.window.TOOLS_FA || {};
+for (const t of tools) {
+  if (!toolsFa[t.id]) fail(`data/tools.fa.js is missing Persian translation for: ${t.id}`);
 }
 
 if (dataSrc.includes("\u2014")) {

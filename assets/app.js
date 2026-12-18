@@ -6,36 +6,63 @@
 (function () {
   "use strict";
 
-  var TIER_LABEL = { forever: "Free forever", limited: "Limited", reference: "Reference" };
-  var TIER_FULL = { forever: "Free forever", limited: "Limited free", reference: "Reference" };
   var TIER_ORDER = { forever: 0, limited: 1, reference: 2 };
-  var HOW_LABEL = {
-    ads: "Ads in the tool",
-    "ads+offers": "Ads + offerwall",
-    "ads+share": "Ads + revenue share",
-    vendor: "Vendor-funded",
-    gateway: "Free model pool",
-    local: "Your own hardware",
-    none: "Not stated"
+  var EN_LABELS = {
+    tierLabel: { forever: "Free forever", limited: "Limited", reference: "Reference" },
+    tierFull: { forever: "Free forever", limited: "Limited free", reference: "Reference" },
+    howLabel: {
+      ads: "Ads in the tool",
+      "ads+offers": "Ads + offerwall",
+      "ads+share": "Ads + revenue share",
+      vendor: "Vendor-funded",
+      gateway: "Free model pool",
+      local: "Your own hardware",
+      none: "Not stated"
+    },
+    howShort: {
+      ads: "ads",
+      "ads+offers": "offerwall",
+      "ads+share": "rev-share",
+      vendor: "vendor",
+      gateway: "pool",
+      local: "local"
+    },
+    catShort: {
+      agent: "Terminal", ide: "Editor", chat: "Chat", api: "API",
+      local: "Local", earn: "Earn", directory: "Directory", student: "Student"
+    },
+    catLabel: {
+      agent: "Terminal agent", ide: "Editor / IDE", chat: "Chat",
+      api: "API / key", local: "Local runtime", earn: "Earn while you code",
+      directory: "Directory", student: "Student bundle"
+    }
   };
-  var HOW_SHORT = {
-    ads: "ads",
-    "ads+offers": "offerwall",
-    "ads+share": "rev-share",
-    vendor: "vendor",
-    gateway: "pool",
-    local: "local"
-  };
-  // Shorter forms for the phone panel, where the host line has ~150px.
-  var CAT_SHORT = {
-    agent: "Terminal", ide: "Editor", chat: "Chat", api: "API",
-    local: "Local", earn: "Earn", directory: "Directory", student: "Student"
-  };
-  var CAT_LABEL = {
-    agent: "Terminal agent", ide: "Editor / IDE", chat: "Chat",
-    api: "API / key", local: "Local runtime", earn: "Earn while you code",
-    directory: "Directory", student: "Student bundle"
-  };
+  var lang = window.I18N ? window.I18N.detectLang() : "en";
+  var fa = function () { return lang === "fa" && window.I18N ? window.I18N.fa : null; };
+  var TIER_LABEL = EN_LABELS.tierLabel;
+  var TIER_FULL = EN_LABELS.tierFull;
+  var HOW_LABEL = EN_LABELS.howLabel;
+  var HOW_SHORT = EN_LABELS.howShort;
+  var CAT_SHORT = EN_LABELS.catShort;
+  var CAT_LABEL = EN_LABELS.catLabel;
+
+  function syncLabels() {
+    var f = fa();
+    TIER_LABEL = f ? f.tierLabel : EN_LABELS.tierLabel;
+    TIER_FULL = f ? f.tierFull : EN_LABELS.tierFull;
+    HOW_LABEL = f ? f.howLabel : EN_LABELS.howLabel;
+    HOW_SHORT = f ? f.howShort : EN_LABELS.howShort;
+    CAT_SHORT = f ? f.catShort : EN_LABELS.catShort;
+    CAT_LABEL = f ? f.catLabel : EN_LABELS.catLabel;
+  }
+  syncLabels();
+
+  function tr(e) {
+    if (lang === "fa" && window.TOOLS_FA && window.TOOLS_FA[e.id]) {
+      return Object.assign({}, e, window.TOOLS_FA[e.id]);
+    }
+    return e;
+  }
   // One bucket per entry, decided by `how` alone: no tool is counted twice.
   var BUCKET = {
     ads: "ads",
@@ -75,7 +102,8 @@
 
   // Short, human label for a source key ("freecode-faq" -> "faq").
   function srcLabel(entry, key) {
-    if (key === entry.id) return "site";
+    var f = fa();
+    if (key === entry.id) return f ? f.srcSite : "site";
     if (key.indexOf(entry.id + "-") === 0) return key.slice(entry.id.length + 1);
     return key;
   }
@@ -93,10 +121,11 @@
     '<path d="M2.5 4.5 6 8 9.5 4.5"/></svg>';
 
   function evidenceTag(entry) {
+    var f = fa();
     var vendor = entry.evidence === "vendor";
-    return '<span class="ev ev--' + esc(entry.evidence) + '" title="' +
-      (vendor ? "Read on the vendor's own page" : "Details from a probed directory") + '">' +
-      (vendor ? "vendor page" : "directory") + "</span>";
+    var title = f ? (vendor ? f.vendorTitle : f.dirTitle) : (vendor ? "Read on the vendor's own page" : "Details from a probed directory");
+    var label = f ? (vendor ? f.vendorBadge : f.dirBadge) : (vendor ? "vendor page" : "directory");
+    return '<span class="ev ev--' + esc(entry.evidence) + '" title="' + title + '">' + label + "</span>";
   }
 
   function tierMark(tier) {
@@ -105,14 +134,16 @@
 
   // ── One row: who it is, what you get, what it costs you ────────────────
 
-  function entry(e, suffix) {
+  function entry(raw, suffix) {
+    var e = tr(raw);
+    var f = fa();
     var rest = e["catch"].slice(1);
     var uid = esc(e.id) + suffix;
     var listId = "catch-" + uid;
     var deepId = "deep-" + uid;
     var more = rest.length
       ? ' <button type="button" class="more" data-expand-catches aria-expanded="false" ' +
-        'aria-controls="' + listId + '">+' + rest.length + " more</button>"
+        'aria-controls="' + listId + '">+' + rest.length + (f ? f.moreSuffix : " more") + "</button>"
       : "";
 
     return [
@@ -131,9 +162,9 @@
         "</div>",
 
         '<div class="row-main">',
-          '<p class="row-free"><span class="vh">What you get free: </span>' + esc(e.free) + "</p>",
+          '<p class="row-free"><span class="vh">' + (f ? f.freePrefix : "What you get free: ") + '</span>' + esc(e.free) + "</p>",
 
-          '<p class="row-catch"><span class="catch-tag">Catch</span>' +
+          '<p class="row-catch"><span class="catch-tag">' + (f ? f.catchTag : "Catch") + '</span>' +
             '<span class="catch-text">' + esc(e["catch"][0]) + more + "</span></p>",
 
           '<ul class="catch-rest" id="' + listId + '" hidden>' +
@@ -141,21 +172,21 @@
 
           '<div class="deep" id="' + deepId + '" hidden>',
             '<dl class="deep-facts">',
-              "<div><dt>Runs as</dt><dd>" + esc(CAT_LABEL[e.category] || e.category) + "</dd></div>",
-              "<div class=\"wide\"><dt>Runs on</dt><dd>" + esc(e.surfaces.join(" · ")) + "</dd></div>",
-              "<div><dt>Paid by</dt><dd>" + esc(HOW_LABEL[e.how] || e.how) + "</dd></div>",
-              "<div><dt>Licence</dt><dd>" + esc(e.licence) + "</dd></div>",
-              "<div><dt>Read</dt><dd>" + esc(e.verified) + "</dd></div>",
+              "<div><dt>" + (f ? f.runsAs : "Runs as") + "</dt><dd>" + esc(CAT_LABEL[e.category] || e.category) + "</dd></div>",
+              "<div class=\"wide\"><dt>" + (f ? f.runsOn : "Runs on") + "</dt><dd>" + esc(e.surfaces.join(" · ")) + "</dd></div>",
+              "<div><dt>" + (f ? f.paidBy : "Paid by") + "</dt><dd>" + esc(HOW_LABEL[e.how] || e.how) + "</dd></div>",
+              "<div><dt>" + (f ? f.licence : "Licence") + "</dt><dd>" + esc(e.licence) + "</dd></div>",
+              "<div><dt>" + (f ? f.read : "Read") + "</dt><dd>" + esc(e.verified) + "</dd></div>",
             "</dl>",
-            '<p class="deep-why"><b>Why it is on this page</b>' + esc(e.why) + "</p>",
-            '<p class="deep-src">Sources: ' + srcLinks(e) + " " + evidenceTag(e) + "</p>",
+            '<p class="deep-why"><b>' + (f ? f.whyHeading : "Why it is on this page") + '</b>' + esc(e.why) + "</p>",
+            '<p class="deep-src">' + (f ? f.sourcesLabel : "Sources: ") + srcLinks(e) + " " + evidenceTag(e) + "</p>",
           "</div>",
         "</div>",
 
         '<div class="row-acts">',
           '<button type="button" class="row-more" data-open="' + deepId + '" aria-expanded="false" ' +
-            'aria-controls="' + deepId + '" aria-label="Details and sources for ' + esc(e.name) + '" ' +
-            'title="Details and sources">' + CARET + "</button>",
+            'aria-controls="' + deepId + '" aria-label="' + (f ? f.detailsAria : "Details and sources for ") + esc(e.name) + '" ' +
+            'title="' + (f ? f.detailsTitle : "Details and sources") + '">' + CARET + "</button>",
         "</div>",
       "</article>"
     ].join("");
@@ -194,14 +225,20 @@
   var sortEl = document.getElementById("sort");
   var expandBtn = document.getElementById("expand-catches");
 
-  window.TOOLS.forEach(function (t) {
-    t._hay = [
-      t.name, t.tagline, t.free, t.howPaid, t.licence, t.why,
-      t.surfaces.join(" "), t["catch"].join(" "),
-      TIER_FULL[t.tier], HOW_LABEL[t.how] || "", CAT_LABEL[t.category] || "",
-      host(t.url)
-    ].join(" ").toLowerCase();
-  });
+  function buildHay() {
+    window.TOOLS.forEach(function (t) {
+      var lt = (window.TOOLS_FA && window.TOOLS_FA[t.id]) || {};
+      t._hay = [
+        t.name, t.tagline, t.free, t.howPaid, t.licence, t.why,
+        t.surfaces.join(" "), t["catch"].join(" "),
+        lt.tagline || "", lt.free || "", lt.licence || "", lt.why || "",
+        (lt["catch"] || []).join(" "),
+        TIER_FULL[t.tier], HOW_LABEL[t.how] || "", CAT_LABEL[t.category] || "",
+        host(t.url)
+      ].join(" ").toLowerCase();
+    });
+  }
+  buildHay();
   var byId = {};
   window.TOOLS.forEach(function (t) { byId[t.id] = t; });
 
@@ -338,10 +375,12 @@
     });
 
     empty.hidden = shown.length > 0;
+    var f = fa();
     countEl.innerHTML = shown.length === window.TOOLS.length && !state.query &&
       !state.cats.length && !state.hows.length
-      ? "<b>" + shown.length + "</b> entries, every tier"
-      : "<b>" + shown.length + "</b> of " + window.TOOLS.length +
+      ? (f ? f.countAll.replace("{n}", shown.length) : "<b>" + shown.length + "</b> entries, every tier")
+      : (f ? f.countFiltered.replace("{n}", shown.length).replace("{total}", window.TOOLS.length)
+           : "<b>" + shown.length + "</b> of " + window.TOOLS.length) +
         (state.tier === "all" ? "" : " · " + TIER_FULL[state.tier]) +
         (state.query ? " · “" + esc(state.query) + "”" : "") +
         (state.cats.length ? " · " + esc(state.cats.map(function (c) { return CAT_LABEL[c] || c; }).join(" + ")) : "") +
@@ -528,7 +567,8 @@
 
   // ── Every number on the page is derived, never typed ─────────────────────
 
-  (function deriveNumbers() {
+  function deriveNumbers() {
+    var f = fa();
     var counts = { forever: 0, limited: 0, reference: 0 };
     window.TOOLS.forEach(function (t) { counts[t.tier] += 1; });
     counts.all = window.TOOLS.length;
@@ -560,14 +600,16 @@
     Object.keys(buckets).forEach(function (key) {
       var names = buckets[key];
       var count = document.querySelector('[data-fund="' + key + '"]');
-      if (count) count.textContent = names.length + (names.length === 1 ? " entry" : " entries");
+      if (count) {
+        count.textContent = names.length + (f ? (names.length === 1 ? f.entrySingular : f.entryPlural) : (names.length === 1 ? " entry" : " entries"));
+      }
       var bar = document.querySelector('[data-fund-bar="' + key + '"] i');
       if (bar) bar.style.width = Math.round((names.length / tools) * 100) + "%";
       var who = document.querySelector('[data-fund-who="' + key + '"]');
       if (who) {
         var head = names.slice(0, 8);
         who.textContent = head.join(" · ") +
-          (names.length > head.length ? " · and " + (names.length - head.length) + " more" : "");
+          (names.length > head.length ? (f ? f.andMore.replace("{n}", names.length - head.length) : " · and " + (names.length - head.length) + " more") : "");
       }
     });
 
@@ -575,9 +617,10 @@
     var badge = document.querySelector("[data-latest-verified]");
     if (badge) {
       var latest = window.TOOLS.map(function (t) { return t.verified; }).sort().pop();
-      if (latest) badge.textContent = "checked " + shortDate(latest);
+      if (latest) badge.textContent = (f ? f.checkedPrefix : "checked ") + shortDate(latest);
     }
-  })();
+  }
+  deriveNumbers();
 
   // ── One control to read every catch ──────────────────────────────────────
 
@@ -589,6 +632,7 @@
   }
 
   function syncRows(open) {
+    var f = fa();
     Array.prototype.forEach.call(tableBox.querySelectorAll(".row"), function (row) {
       if (row.hidden) return;
       var more = row.querySelector("[data-expand-catches]");
@@ -596,16 +640,45 @@
       var ul = document.getElementById(more.getAttribute("aria-controls"));
       if (ul) ul.hidden = !open;
       more.setAttribute("aria-expanded", open ? "true" : "false");
-      more.textContent = open ? "fewer" : "+" + (ul ? ul.children.length : 0) + " more";
+      more.textContent = open ? (f ? f.fewerLabel : "fewer") : "+" + (ul ? ul.children.length : 0) + (f ? f.moreSuffix : " more");
     });
   }
 
   function paintExpand() {
     if (!expandBtn) return;
+    var f = fa();
     // Only meaningful where the collapsing rows are the ones on screen.
     expandBtn.hidden = visibleRows().length === 0;
     var on = expandBtn.getAttribute("aria-pressed") === "true";
-    expandBtn.textContent = on ? "Fewer catches" : "All catches";
+    expandBtn.textContent = on ? (f ? f.fewerCatches : "Fewer catches") : (f ? f.allCatches : "All catches");
+  }
+
+  function applyLang(nextLang) {
+    lang = nextLang === "fa" ? "fa" : "en";
+    syncLabels();
+    if (window.I18N) window.I18N.applyStatic(lang);
+    tableBox.innerHTML = listHtml();
+    tableBox._order = "";
+    buildGroups();
+    buildTags(document.getElementById("cat-filters"), "category", CAT_LABEL);
+    buildTags(document.getElementById("how-filters"), "how", HOW_LABEL, HOW_SHORT);
+    buildHay();
+    apply();
+    deriveNumbers();
+    syncRows(expandBtn && expandBtn.getAttribute("aria-pressed") === "true");
+    paintExpand();
+  }
+
+  var langBtn = document.getElementById("lang-switch");
+  if (langBtn) {
+    langBtn.addEventListener("click", function () {
+      var next = lang === "fa" ? "en" : "fa";
+      if (window.I18N) window.I18N.saveLang(next);
+      applyLang(next);
+    });
+  }
+  if (lang === "fa" && window.I18N) {
+    applyLang("fa");
   }
 
   if (expandBtn) {
