@@ -1,8 +1,8 @@
 # free forever
 
-### 42 AI coding tools, sorted by how free they really are
+### 43 AI coding tools, sorted by how free they really are
 
-**13 free forever · 24 limited · 5 reference**
+**14 free forever · 24 limited · 5 reference**
 
 ---
 
@@ -31,7 +31,7 @@ The list opens on the first one. Here is what each means before you scroll.
 
 | Tier | What it means |
 |:--|:--|
-| 🟢 **Free forever** — 13 | No card, no expiry. An advertiser, a company, a university or your own graphics card pays instead of you. Use it for as long as you like. |
+| 🟢 **Free forever** — 14 | No card, no expiry. An advertiser, a company, a university or your own graphics card pays instead of you. Use it for as long as you like. |
 | 🟡 **Limited free** — 24 | A genuine free allowance that runs out — monthly credits, a one-time grant, an unpublished cap, or a "promotional period" the company can switch off. Try it; do not build your week around it. |
 | ⚪ **Reference** — 5 | Not tools. Directories that check their own rows, and student bundles that need verification. |
 
@@ -50,8 +50,9 @@ Skip the browsing. Pick the row that sounds like your situation.
 | **Completely new, want to try in a browser tab** | [freecode](https://freecode.sh/) | Runs on the web. No install, no card, no API key. |
 | **On a phone right now** | [VibeFree](https://vibefree.dev/) | Chat works with no login at all. Also a VS Code extension later. |
 | **On Windows or Linux, want a real agent** | [Freebuff](https://freebuff.com/) | 30 free hours a day in the vendor's 24 full-access countries (5 hours a day elsewhere, 4 over a VPN), installers for every OS including ARM. |
-| **On a Mac, want to do security work** | [free-pi](https://freepi.ai/) | 27 models including "Defense" models that will not refuse lawful work on your own systems. |
-| **Want the strongest models for zero money** | [Google Antigravity](https://antigravity.google/) | Runs Claude Opus/Sonnet and Gemini on a $0 plan. No ads at all. |
+| **On a Mac, want to do security work** | [free-pi](https://freepi.ai/) | 27 models including "Defense" models that will not refuse lawful work on your own systems, plus a 5 GB encrypted Agent Drive (requires Node.js 22.19+). |
+| **Want a zero-ad $0 IDE & CLI suite** | [Google Antigravity](https://antigravity.google/) | Unlimited Tab completions and inline Command requests plus a weekly-resetting agent quota (baseline models such as Gemini 4 Hydrogen). |
+| **Want an open-source BYOK / local agent** | [Cline](https://cline.bot/) | Apache-2.0 VS Code/JetBrains agent with Plan/Act approval, MCP, and zero markup. Bring your own key or run locally with Ollama. |
 | **Want a developer account that pays you back** | [ADCode](https://adcode.bluethenics.com/) | Half of the ad revenue its sponsor cards earn is credited to you. |
 | **Already pay for Claude or ChatGPT** | [idlepay](https://www.idlepay.co/) | Does not give you a model — pays you 50% for the time your AI spends thinking. |
 | **Have a decent GPU and hate accounts** | [Ollama](https://ollama.com/) | Local models. No account, no key, no telemetry. Nothing can be taken away. |
@@ -72,7 +73,7 @@ and this is the part the product pages bury.
 >
 > 1. **free-pi keeps the most.** Its consent screen says your sessions are saved as traces,
 >    used to train models, and *"may be shared or sold to third parties"* — with no opt-out
->    once you accept.
+>    once you accept, and full IP addresses retained indefinitely.
 > 2. **Freebuff's ad model reads your sessions.** Messages, agent traces, files and usage
 >    may be analysed to personalise ads and train ad models.
 > 3. **VibeFree reads the first 1,500 characters of every message** to pick an ad, keeps only
@@ -123,7 +124,7 @@ list so the page stays readable. On a phone you get all of them; on a desktop th
 4. **What happens at the limit?** — resets later, silently gone, or an invite to a card.
 5. **Can it be taken away?** — yes. Gemini CLI's free tier ran at 1,000 requests a day, was
    cut in March 2026 and switched off on 18 June 2026. Prefer the open-licence ones.
-6. **Does it need a card, an account, or both?** — none of the 13 needs a card. Some need an
+6. **Does it need a card, an account, or both?** — none of the 14 needs a card. Some need an
    account (GitHub, Google, AWS) and the entry says which.
 
 ---
@@ -150,8 +151,8 @@ Honest limits, up front:
   unmeasured by us. Per-turn allowances, speed and code quality are untested here.
 - **It is not a quality ranking.** Being listed means "this is genuinely free to start",
   not "this is good."
-- **Free tiers rot.** Everything was first read on **6 November 2026** and re-checked
-  against the vendors' own pages on **26 November 2026**; what changed is corrected here.
+- **Free tiers rot.** Everything was first read on **6 November 2026**, re-checked on
+  **26 November 2026**, and refreshed on **18 December 2026**; what changed is corrected here.
   Re-check the linked sources before you rely on any allowance.
 - **"Top pick" means approachable, not best.** It flags an easy, well-documented way in —
   not the highest-quality output.
@@ -223,7 +224,7 @@ looks stale after a change, share the link with `?v=2` appended to bust it.
   and [Schema Markup Validator](https://validator.schema.org/).
 
 **Search engines** get `robots.txt`, `sitemap.xml`, a canonical URL and structured data
-that lists all 42 entries. After the first deploy, submit the sitemap once in
+that lists all 43 entries. After the first deploy, submit the sitemap once in
 [Google Search Console](https://search.google.com/search-console) — nothing will index
 you quickly without that.
 
@@ -237,7 +238,7 @@ row, and the controls pinned where you need them.
 - **Top bar.** Wordmark, the five section links, a button that jumps to search, and the
   newest date in `data/tools.js` — not a date typed into the HTML.
 - **The split.** Three readouts at the top of the page, each with a bar showing that
-  tier's share of the 42. Press one and the list filters to it.
+  tier's share of the 43. Press one and the list filters to it.
 - **The rail** (left, sticky). Search, a tier switch, sort order, and two multi-select
   tag rows — how a tool runs, and who pays for it. Below 1000px it folds into a single
   "Filters and sort" row so the list starts inside the first screen.
@@ -266,8 +267,8 @@ it — the numbers cannot drift from the page:
 
 | What | Where | Who reads it |
 |:--|:--|:--|
-| Every entry as plain HTML | `<noscript>` inside `index.html` | Crawlers and agents with no JS — 42 entries, 140 catch bullets, all of it |
-| `WebSite`, `Organization`, `WebPage`, `ItemList` with 42 `SoftwareApplication` items | `index.html` | Google, Bing, and anything that parses schema.org |
+| Every entry as plain HTML | `<noscript>` inside `index.html` | Crawlers and agents with no JS — 43 entries, all catch bullets included |
+| `WebSite`, `Organization`, `WebPage`, `ItemList` with 43 `SoftwareApplication` items | `index.html` | Google, Bing, and anything that parses schema.org |
 | The whole dataset as JSON, stable key names | `feed.json` | Agents, scripts, anyone building on this |
 | A map and a full text dump for language models | `llms.txt`, `llms-full.txt` | LLM crawlers and retrieval systems |
 | `<lastmod>` from the newest `verified` date | `sitemap.xml` | Search engines |
@@ -279,13 +280,15 @@ To change one, edit `data/tools.js` and run:
 ```bash
 node scripts/build-static.mjs          # rewrites index.html, feed.json, llms*.txt, sitemap.xml
 node scripts/build-static.mjs --check  # what CI runs: fails if anything is stale
+node scripts/validate.mjs              # runs all local schema, syntax, and SEO checks
 node scripts/make-cards.mjs            # re-shoots the PNGs (needs Chromium)
 ```
 
 > [!NOTE]
-> **If you fork this to your own domain**, the absolute URLs in `index.html`
-> (`og:url`, `og:image`, canonical, structured data), `sitemap.xml` and `robots.txt` all
-> still say `e4crypt3d.github.io`. Change them, or your preview will point at this copy.
+> **Maintained at `mkh-user/free-forever`.** All canonical URLs, Open Graph tags, structured
+> data, `feed.json`, `llms.txt`, `sitemap.xml`, and `robots.txt` point to
+> `https://mkh-user.github.io/free-forever/`. If you fork this to your own domain, update
+> `SITE` in `scripts/build-static.mjs` and the static meta tags, then re-run the build script.
 
 ---
 
@@ -318,7 +321,7 @@ match `data/tools.js` (`node scripts/build-static.mjs --check`), a share card wh
 numbers disagree with the data, a missing or empty file, a JavaScript syntax error, an
 entry with a missing field, a bad tier, an empty catch list, or a duplicate ID. It also
 prints the tier counts, so a run tells you
-`entries: 42 — forever 13, limited 24, reference 5`.
+`entries: 43 — forever 14, limited 24, reference 5`.
 
 **If it fails**, the error names the file and the entry, for example
 `::error::idlen is missing howPaid`. Fix that entry, push again.
@@ -332,10 +335,16 @@ everything else.
 
 ---
 
+## License
+
+This repository is licensed under the [MIT License](LICENSE).
+
+---
+
 <p align="center">
 <sub>
 
-Compiled 6 November 2026 · re-checked 26 November 2026 · 42 entries · 13 free forever · 24 limited · 5 reference<br>
+Compiled 6 November 2026 · re-checked 26 November 2026 · updated 18 December 2026 · 43 entries · 14 free forever · 24 limited · 5 reference<br>
 Sources are linked on every entry · no affiliate links · no sponsorships<br>
 Check the date before you trust a number. Free tiers rot fast.
 

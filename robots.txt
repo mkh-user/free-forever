@@ -84,4 +84,4 @@ Allow: /
 User-agent: Discordbot
 Allow: /
 
-Sitemap: https://e4crypt3d.github.io/free-forever/sitemap.xml
+Sitemap: https://mkh-user.github.io/free-forever/sitemap.xml

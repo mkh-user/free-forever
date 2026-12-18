@@ -29,7 +29,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "https://e4crypt3d.github.io/free-forever/";
+const SITE = "https://mkh-user.github.io/free-forever/";
 const CHECK = process.argv.includes("--check");
 
 /* ── load the data exactly as the browser does ─────────────────────────── */
@@ -213,11 +213,11 @@ ${noscriptBlocks.join("\n")}
 /* ── feed.json ─────────────────────────────────────────────────────────── */
 
 const feed = {
-  $schema: "https://e4crypt3d.github.io/free-forever/feed.json",
+  $schema: `${SITE}feed.json`,
   name: "free forever",
   description: descLong,
   homepage: SITE,
-  license: "data is free to quote with attribution to the site",
+  license: "MIT (data is free to quote with attribution to the site)",
   read: { first: earliest, latest },
   counts: { total, ...counts },
   tiers: {
